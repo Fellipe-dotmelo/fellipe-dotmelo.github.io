@@ -278,3 +278,34 @@
     transform .25s ease,
     filter .25s ease;
 }
+/* =========================================
+   AJUSTES
+========================================= */
+
+/* rolagem suave nos links do menu, sem jQuery,
+   descontando a altura da navbar fixa */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+/* o botão ☰ só aparece quando o menu vira mobile */
+.custom-navbar .navbar-toggler {
+  display: none;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .custom-navbar .navbar-toggler {
+    display: block;
+  }
+}
+
+/* foco visível para quem navega pelo teclado */
+.custom-navbar a:focus-visible,
+.custom-navbar button:focus-visible,
+.hero-btn:focus-visible,
+.hero-social a:focus-visible {
+  outline: 2px solid #ff7a57;
+  outline-offset: 3px;
+}

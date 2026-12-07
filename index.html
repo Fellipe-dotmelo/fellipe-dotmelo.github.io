@@ -3,30 +3,29 @@
 
 <head>
     <meta charset="utf-8">
-    <link rel="icon" href="assets/img/img-favicon/favicon.svg" type="image/svg+xml">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Start your development with Steller landing page.">
-    <meta name="author" content="Fellipe Melo">
+    <title>Fellipe Melo | Analista de Dados &amp; BI</title>
     <meta name="description"
-        content="O site trata-se de um portfólio de Análise de Dados e BI de Fellipe Melo, com projetos autorais e projetos realizados em cursos com cases de negócios.">
+        content="Portfólio de Fellipe Melo, Analista de Dados e BI: dashboards em Power BI, SQL, PL/SQL, Python e ETL, com projetos autorais e cases de negócio.">
+    <meta name="author" content="Fellipe Melo">
+    <link rel="canonical" href="https://fellipe-dotmelo.github.io/">
+    <link rel="icon" href="assets/img/img-favicon/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#2f343d">
 
-    <title>Fellipe Melo</title>
-    <!-- font icons -->
+    <!-- Prévia ao compartilhar (LinkedIn, WhatsApp etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Fellipe Melo | Analista de Dados &amp; BI">
+    <meta property="og:description" content="Dashboards, SQL, Power BI e ETL. Portfólio de projetos e cases.">
+    <meta property="og:url" content="https://fellipe-dotmelo.github.io/">
+    <meta property="og:image" content="https://fellipe-dotmelo.github.io/assets/img/og-cover.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
 
+    <!-- Estilos -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <!-- Bootstrap JS, jQuery e Popper.js -->
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-
-    <link rel="stylesheet" href="assets/vendors/themify-icons/css/themify-icons.css">
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
-
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-    <script src="https://kit.fontawesome.com/24defec40b.js" crossorigin="anonymous"></script>
-    <!-- Bootstrap + Steller main styles -->
     <link rel="stylesheet" href="assets/css/steller.css">
     <link rel="stylesheet" href="assets/css/contato.css">
     <link rel="stylesheet" href="assets/css/formacao.css">
@@ -36,18 +35,20 @@
     <link rel="stylesheet" href="assets/css/hero.css">
     <link rel="stylesheet" href="assets/css/navbar.css">
     <link rel="stylesheet" href="assets/css/experiencias.css">
-    
+
+    <!-- Ícones -->
+    <script src="https://kit.fontawesome.com/24defec40b.js" crossorigin="anonymous" defer></script>
 </head>
 
-<body data-spy="scroll" data-target=".navbar" data-offset="40" id="home">
+<body id="top">
 
     <nav class="custom-navbar">
 
     <div class="container">
 
         <!-- LOGO -->
-        <a href="#home" class="logo">
-            <img src="assets/img/logo.png">
+        <a href="#home" class="logo" aria-label="Início">
+            <img src="assets/img/logo.webp" alt="FM Dados" width="360" height="240">
         </a>
 
         <!-- MENU -->
@@ -92,7 +93,7 @@
         </ul>
 
         <!-- MOBILE -->
-        <button class="navbar-toggler" id="menuToggle">
+        <button class="navbar-toggler" id="menuToggle" type="button" aria-label="Abrir menu" aria-controls="navMenu" aria-expanded="false">
 
             <i class="fa-solid fa-bars"></i>
 
@@ -103,25 +104,38 @@
 </nav>
 
 <script>
-
-const toggle = document.getElementById('menuToggle');
-const nav = document.getElementById('navMenu');
-
-toggle.addEventListener('click', () => {
-  nav.classList.toggle('show');
-});
-
-window.addEventListener('scroll', () => {
-
+  const toggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('navMenu');
   const navbar = document.querySelector('.custom-navbar');
 
-  navbar.classList.toggle(
-    'scrolled',
-    window.scrollY > 20
-  );
+  // Abre/fecha o menu no celular
+  toggle.addEventListener('click', () => {
+    const aberto = nav.classList.toggle('show');
+    toggle.setAttribute('aria-expanded', aberto);
+  });
 
-});
+  // Fecha o menu ao clicar em um link
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('show');
+    toggle.setAttribute('aria-expanded', false);
+  }));
 
+  // Navbar mais escura ao rolar
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  // Destaca no menu a seção visível (scrollspy)
+  document.addEventListener('DOMContentLoaded', () => {
+    const links = [...nav.querySelectorAll('.nav-link')];
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('section[id]').forEach(sec => observer.observe(sec));
+  });
 </script>
 
    <section id="home" class="hero-section">
@@ -148,7 +162,7 @@ window.addEventListener('scroll', () => {
             <div class="hero-buttons">
 
                 <a href="Fellipe Melo.pdf"
-                   download="Fellipe_Melo.pdf"
+                   download="Fellipe Melo.pdf"
                    class="hero-btn primary">
 
                     <i class="fa-solid fa-download"></i>
@@ -158,7 +172,7 @@ window.addEventListener('scroll', () => {
                 </a>
 
                 <a href="https://drive.google.com/file/d/15FV9O1Tqmwc4TmQrXl16S-eKu85OvgNG/view?usp=sharing"
-                   target="_blank"
+                   target="_blank" rel="noopener"
                    class="hero-btn secondary">
 
                     <i class="fa-solid fa-eye"></i>
@@ -173,27 +187,27 @@ window.addEventListener('scroll', () => {
             <div class="hero-social">
 
                 <a href="https://api.whatsapp.com/send?phone=5561985612400"
-                   target="_blank">
+                   target="_blank" rel="noopener" aria-label="WhatsApp">
 
                     <i class="fa-brands fa-whatsapp"></i>
 
                 </a>
 
-                <a href="mailto:fellipe.scontato@gmail.com">
+                <a href="mailto:fellipe.scontato@gmail.com" aria-label="E-mail">
 
                     <i class="fa-solid fa-envelope"></i>
 
                 </a>
 
                 <a href="https://github.com/Fellipe-dotmelo/Fellipe-dotmelo"
-                   target="_blank">
+                   target="_blank" rel="noopener" aria-label="GitHub">
 
                     <i class="fa-brands fa-github"></i>
 
                 </a>
 
                 <a href="https://www.linkedin.com/in/fellipesmelo"
-                   target="_blank">
+                   target="_blank" rel="noopener" aria-label="LinkedIn">
 
                     <i class="fa-brands fa-linkedin"></i>
 
@@ -208,8 +222,8 @@ window.addEventListener('scroll', () => {
 
             <div class="hero-image-glow"></div>
 
-            <img src="assets/img/img-profile/new-profile.png"
-                 alt="Fellipe Melo">
+            <img src="assets/img/img-profile/new-profile.webp"
+                 alt="Ilustração de Fellipe Melo" width="635" height="635" fetchpriority="high">
 
         </div>
 
@@ -219,7 +233,7 @@ window.addEventListener('scroll', () => {
 
   <div id="transition-ferramentas" class="container">
     <div class="card">
-      <div class="ticker" id="tf-ticker" style="--speed: 22s; --gap: 36px;">
+      <div class="ticker" id="tf-ticker" aria-label="Ferramentas: SQL Server, Power BI, Figma, Excel, Python" style="--speed: 22s; --gap: 36px;">
         <div class="track" id="tools-track"><!-- gerado via JS --></div>
       </div>
     </div>
@@ -228,11 +242,11 @@ window.addEventListener('scroll', () => {
   <script>
     // ===== Configurável: coloque seus caminhos certos aqui =====
     const tools = [
-      { name: 'SQL Server', img: '/assets/img/img-tools/sql_server.png' },
-      { name: 'Power BI',   img: '/assets/img/img-tools/icons8-power-bi-2021-48.svg' },
-      { name: 'Figma',      img: '/assets/img/img-tools/icons8-figma-48.svg' },
-      { name: 'Excel',      img: '/assets/img/img-tools/icons8-excel-48.svg' },
-      { name: 'Python',     img: '/assets/img/img-tools/icons8-python-48.svg' }
+      { name: 'SQL Server', img: 'assets/img/img-tools/sql_server.png' },
+      { name: 'Power BI',   img: 'assets/img/img-tools/icons8-power-bi-2021-48.svg' },
+      { name: 'Figma',      img: 'assets/img/img-tools/icons8-figma-48.svg' },
+      { name: 'Excel',      img: 'assets/img/img-tools/icons8-excel-48.svg' },
+      { name: 'Python',     img: 'assets/img/img-tools/icons8-python-48.svg' }
     ];
 
     const track = document.getElementById('tools-track');
@@ -241,7 +255,7 @@ window.addEventListener('scroll', () => {
       const span = document.createElement('span');
       span.className = 'tool';
       const img = document.createElement('img');
-      img.src = tool.img; img.alt = tool.name;
+      img.src = tool.img; img.alt = ''; img.width = 18; img.height = 18;
       img.onerror = () => { span.classList.add('no-img'); img.remove(); };
       span.appendChild(img);
       span.appendChild(document.createTextNode(tool.name));
@@ -441,7 +455,7 @@ window.addEventListener('scroll', () => {
         <!-- FOTO -->
         <div class="sobre-image">
 
-            <img src="assets/img/img-profile/img-profile-black.jpeg" alt="Fellipe Melo">
+            <img src="assets/img/img-profile/img-profile-black.webp" alt="Foto de Fellipe Melo" width="760" height="950" loading="lazy">
 
         </div>
 
@@ -452,30 +466,122 @@ window.addEventListener('scroll', () => {
                 SOBRE MIM
             </span>
 
-            <h4>
-                Transformando dados em decisões estratégicas.
-            </h4>
+            <h2 class="sobre-title">
+                Dados com propósito, um resumo da minha trajetória
+            </h2>
 
+            <p class="sobre-tagline">Apenas um rapaz latino-americano aventurando-se no mercado Tech.</p>
 
-            <p>Apenas um rapaz latino-americano aventurando-se no mercado Tech</p>
-            
             <p>
-                Sou Analista de Dados com foco em Business Intelligence, SQL, PL/SQL, ETL e desenvolvimento de dashboards estratégicos para apoio à tomada de decisão.
-
+                Sou Analista de Sistemas e Dados, com mais de 5 anos de experiência em
+                Tecnologia da Informação, boa parte deles dedicada a ambientes hospitalares.
             </p>
 
             <p>
-                Atuo na construção de soluções analíticas voltadas para indicadores gerenciais, relatórios executivos e visualização de dados, transformando informações operacionais em insights estratégicos para diferentes áreas do negócio.
+                Comecei em 2020 no suporte técnico e no NOC, atendendo usuários dos sistemas
+                hospitalares MV e Tasy, monitorando servidores e redes com Zabbix e Grafana e
+                tratando incidentes críticos. Essa base me ensinou a investigar falhas a fundo
+                e a entender como a tecnologia sustenta a operação de um hospital.
             </p>
 
             <p>
-                Tenho experiência em tecnologia desde suporte técnico até análise exploratória de dados, desenvolvendo consultas SQL, automações, modelagem de indicadores e painéis analíticos utilizando Power BI.
+                Em paralelo, fui migrando para a área de dados: concluí a graduação em Análise e
+                Desenvolvimento de Sistemas e a especialização em Big Data e Business Intelligence,
+                e passei a desenvolver dashboards em Power BI e relatórios com SQL Server e Python
+                para indicadores institucionais.
             </p>
 
             <p>
-               Atualmente atuo no segmento hospitalar com o ERP Tasy, trabalhando na análise de dados assistenciais e gerenciais, desenvolvimento de dashboards, relatórios estratégicos, indicadores hospitalares e acompanhamento operacional através de soluções orientadas a dados. 
+                Desde 2025 atuo como Analista de Sistemas Pleno em um hospital, com Tasy EMR e
+                banco Oracle. No dia a dia, faço levantamento de requisitos, parametrização,
+                testes após atualizações, consultas SQL/PL/SQL e relatórios e indicadores que
+                apoiam a gestão.
             </p>
-<br>
+
+        </div>
+
+    </div>
+
+    <!-- EXPERIÊNCIA HOSPITALAR -->
+    <div class="sobre-experiencia">
+
+        <h3 class="sobre-subtitle">
+            Atuação em sistemas hospitalares
+        </h3>
+
+        <div class="experiencia-grid">
+
+            <article class="experiencia-item">
+                <div class="experiencia-icon">
+                    <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>
+                </div>
+                <h4>Levantamento de Requisitos</h4>
+                <p>
+                    Entendimento das necessidades das áreas assistenciais e administrativas,
+                    mapeamento de fluxos e tradução das demandas do negócio em especificações
+                    para o sistema.
+                </p>
+            </article>
+
+            <article class="experiencia-item">
+                <div class="experiencia-icon">
+                    <i class="fa-solid fa-hospital" aria-hidden="true"></i>
+                </div>
+                <h4>Implantação de Sistemas Hospitalares</h4>
+                <p>
+                    Participação em projetos de implantação do ERP Tasy, com mapeamento
+                    de processos, parametrização e capacitação das equipes assistenciais
+                    e administrativas.
+                </p>
+            </article>
+
+            <article class="experiencia-item">
+                <div class="experiencia-icon">
+                    <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+                </div>
+                <h4>Operação Assistida</h4>
+                <p>
+                    Acompanhamento presencial das equipes no pós-implantação (go-live),
+                    garantindo a estabilização dos processos e a adoção segura do sistema
+                    nos setores.
+                </p>
+            </article>
+
+            <article class="experiencia-item">
+                <div class="experiencia-icon">
+                    <i class="fa-solid fa-headset" aria-hidden="true"></i>
+                </div>
+                <h4>Suporte e Sustentação</h4>
+                <p>
+                    Atendimento e resolução de chamados, análise de incidentes e ajustes
+                    em relatórios e regras do sistema, assegurando a continuidade da
+                    operação hospitalar.
+                </p>
+            </article>
+
+            <article class="experiencia-item">
+                <div class="experiencia-icon">
+                    <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+                </div>
+                <h4>Construção de Relatórios</h4>
+                <p>
+                    Desenvolvimento de relatórios assistenciais e gerenciais com consultas
+                    SQL e PL/SQL, layout padronizado e foco nos indicadores que apoiam
+                    a tomada de decisão.
+                </p>
+            </article>
+
+            <article class="experiencia-item">
+                <div class="experiencia-icon">
+                    <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+                </div>
+                <h4>Inovação e Melhoria Contínua</h4>
+                <p>
+                    Identificação de oportunidades de melhoria e desenvolvimento de novas
+                    soluções, como relatórios, indicadores e automações, para tornar
+                    os processos mais eficientes.
+                </p>
+            </article>
 
         </div>
 
@@ -484,7 +590,7 @@ window.addEventListener('scroll', () => {
 </section>
 
 <!-- =========================================
-     EXPERIÊNCIAS
+     PROJETOS
 ========================================= -->
 
 <section id="projetos" class="projetos-section">
@@ -528,7 +634,7 @@ window.addEventListener('scroll', () => {
                 <div class="projeto-card">
 
                     <div class="projeto-image">
-                        <img src="assets/img/img-sites/dataviz-bi.png" alt="">
+                        <img src="assets/img/img-sites/dataviz-bi.webp" alt="Prévia do dashboard de produção em Power BI" width="900" height="600" loading="lazy">
                     </div>
 
                     <div class="projeto-info">
@@ -552,7 +658,7 @@ window.addEventListener('scroll', () => {
                             <li>DAX</li>
                         </ul>
 
-                        <a href="https://fellipe-dotmelo.github.io/dashboards.html" target="_blank">
+                        <a href="dashboards.html">
                             <i class="fa-solid fa-eye"></i>
                             Visualizar
                         </a>
@@ -565,7 +671,7 @@ window.addEventListener('scroll', () => {
                 <div class="projeto-card">
 
                     <div class="projeto-image">
-                        <img src="assets/img/img-sites/python-dados.png" alt="">
+                        <img src="assets/img/img-sites/python-dados.webp" alt="Ilustração de análise de dados com Python" width="900" height="600" loading="lazy">
                     </div>
 
                     <div class="projeto-info">
@@ -589,7 +695,7 @@ window.addEventListener('scroll', () => {
                             <li>NUMPY</li>
                         </ul>
 
-                        <a href="https://github.com/Fellipe-dotmelo/analiseDados" target="_blank">
+                        <a href="https://github.com/Fellipe-dotmelo/analiseDados" target="_blank" rel="noopener">
                             <i class="fa-solid fa-eye"></i>
                             Visualizar
                         </a>
@@ -602,7 +708,7 @@ window.addEventListener('scroll', () => {
                 <div class="projeto-card">
 
                     <div class="projeto-image">
-                        <img src="assets/img/img-sites/sql-reports.png" alt="">
+                        <img src="assets/img/img-sites/sql-reports.webp" alt="Ilustração de relatórios gerenciais em SQL" width="900" height="600" loading="lazy">
                     </div>
 
                     <div class="projeto-info">
@@ -626,7 +732,7 @@ window.addEventListener('scroll', () => {
                             <li>BI</li>
                         </ul>
 
-                        <a href="https://github.com/Fellipe-dotmelo/Dados_SQL/" target="_blank">
+                        <a href="https://github.com/Fellipe-dotmelo/Dados_SQL/" target="_blank" rel="noopener">
                             <i class="fa-solid fa-eye"></i>
                             Visualizar
                         </a>
@@ -658,6 +764,8 @@ window.addEventListener('scroll', () => {
 
         <!-- CONTENT -->
         <div class="formacao-content">
+
+            <h2 class="sr-only">Formação acadêmica e cursos</h2>
 
             <!-- DEGREES -->
             <div class="formacao-grid">
@@ -843,6 +951,28 @@ window.addEventListener('scroll', () => {
 
                     </div>
 
+                    <div class="course-item">
+
+                        <div>
+                            <strong>Claude</strong>
+                            <span>HASHTAG TREINAMENTOS</span>
+                        </div>
+
+                        <small class="em-andamento">Em andamento</small>
+
+                    </div>
+
+                    <div class="course-item">
+
+                        <div>
+                            <strong>SQL Impressionador</strong>
+                            <span>HASHTAG TREINAMENTOS</span>
+                        </div>
+
+                        <small class="em-andamento">Em andamento</small>
+
+                    </div>
+
                 </div>
 
             </div>
@@ -875,7 +1005,7 @@ window.addEventListener('scroll', () => {
                 <div class="contact-cards">
                     <!-- Whats -->
                     <a href="https://api.whatsapp.com/send?phone=5561985612400"
-                       target="_blank"
+                       target="_blank" rel="noopener"
                        class="contact-card">
 
                         <i class="fa-brands fa-whatsapp"></i>
@@ -902,7 +1032,7 @@ window.addEventListener('scroll', () => {
 
                     <!-- LinkedIn -->
                     <a href="https://www.linkedin.com/in/fellipesmelo"
-                       target="_blank"
+                       target="_blank" rel="noopener"
                        class="contact-card">
 
                         <i class="fa-brands fa-linkedin"></i>
@@ -916,7 +1046,7 @@ window.addEventListener('scroll', () => {
 
                     <!-- GitHub -->
                     <a href="https://github.com/Fellipe-dotmelo/Fellipe-dotmelo"
-                       target="_blank"
+                       target="_blank" rel="noopener"
                        class="contact-card">
 
                         <i class="fa-brands fa-github"></i>
@@ -932,6 +1062,7 @@ window.addEventListener('scroll', () => {
             <div class="contact-map">
                 <iframe
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d169254.55532343482!2d-47.924970875738005!3d-15.715218602297746!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935a3d18df9ae275%3A0x738470e469754a24!2zQnJhc8OtbGlhLCBERg!5e0!3m2!1spt-BR!2sbr!4v1713541885597!5m2!1spt-BR!2sbr"
+                    title="Mapa de Brasília, DF"
                     allowfullscreen=""
                     loading="lazy"
                     referrerpolicy="no-referrer-when-downgrade">
@@ -941,19 +1072,11 @@ window.addEventListener('scroll', () => {
     </div>
 </section>
 
-    <section>
-        <footer class="page-footer">
-            <div class="container">
-                <div class="row align-items-center">
-                    <p>Esta página está em constante atualização. Alguns direitos são reservados - Fellipe Melo
-                </div>
-            </div>
-        </footer>
-    </section>
-    <script src="assets/vendors/jquery/jquery-3.4.1.js"></script>
-    <script src="assets/vendors/bootstrap/bootstrap.bundle.js"></script>
-    <script src="assets/vendors/bootstrap/bootstrap.affix.js"></script>
-    <script src="assets/js/steller.js"></script>
+    <footer class="page-footer">
+        <div class="container">
+            <p>© 2026 Fellipe Melo • Data Analytics &amp; Business Intelligence</p>
+        </div>
+    </footer>
 </body>
 
 </html>

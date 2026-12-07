@@ -401,3 +401,14 @@
     font-size: 42px;
   }
 }
+/* tamanho padrão das imagens dos projetos (3:2, mesma proporção das artes),
+   independente dos atributos width/height do HTML */
+.projeto-image {
+  aspect-ratio: 3 / 2;
+}
+
+.projeto-image img {
+  aspect-ratio: 3 / 2;
+  height: 100%;
+  max-width: 100%;
+}

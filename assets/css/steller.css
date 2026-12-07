@@ -14093,3 +14093,8 @@ i[class*=" fa-"] {
 .contact-badge i {
   font-size: 14px;
 }
+/* rodapé simplificado */
+.page-footer {
+  padding: 32px 0;
+  text-align: center;
+}

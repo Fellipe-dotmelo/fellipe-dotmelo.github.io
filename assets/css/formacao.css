@@ -266,3 +266,43 @@
     font-size: 18px;
   }
 }
+/* AJUSTE MOBILE: "FORMAÇÃO" em 54px passava da largura da tela */
+.formacao-content,
+.formacao-side {
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .formacao-vertical {
+    font-size: clamp(34px, 11vw, 54px);
+    letter-spacing: 2px;
+  }
+}
+
+/* cursos em andamento */
+.course-item {
+  gap: 16px;
+}
+
+.course-item small {
+  white-space: nowrap;
+}
+
+.course-item small.em-andamento {
+  background: rgba(255,122,87,.12);
+  border: 1px solid rgba(255,122,87,.25);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+/* cursos em 2 colunas (4 itens em cada) */
+.courses-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 768px) {
+  .courses-grid {
+    grid-template-columns: 1fr;
+  }
+}
