@@ -411,3 +411,164 @@
     max-height: 90vw;
   }
 }
+
+/* =========================================
+   IDENTIDADE DOS BOTÕES DO TOPO
+   (grafite #2f343d + laranja #ff7a57)
+========================================= */
+
+/* ---------- Redes: pílula que expande ---------- */
+
+.hero-social {
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero-social a {
+  width: auto;
+  height: 56px;
+  min-width: 56px;
+  max-width: 56px;
+
+  justify-content: flex-start;
+
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid rgba(47,52,61,.1);
+
+  color: #2f343d;
+  text-decoration: none;
+  overflow: hidden;
+
+  transition:
+    max-width .45s ease,
+    background .3s ease,
+    border-color .3s ease,
+    transform .3s ease;
+}
+
+.hero-social a i {
+  min-width: 54px;
+  text-align: center;
+  font-size: 19px;
+  color: #2f343d;
+  transition: color .3s ease;
+}
+
+.hero-social .social-label {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  padding-right: 22px;
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+
+.hero-social a:hover,
+.hero-social a:focus-visible {
+  max-width: 180px;
+  background: #2f343d;
+  border-color: #ff7a57;
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.hero-social a:hover i,
+.hero-social a:focus-visible i {
+  color: #ff7a57;
+}
+
+.hero-social a:hover .social-label,
+.hero-social a:focus-visible .social-label {
+  opacity: 1;
+  transition-delay: .15s;
+}
+
+/* ---------- Botões do CV ---------- */
+
+.hero-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease,
+    border-color .3s ease,
+    color .3s ease;
+}
+
+/* fundo grafite que entra da esquerda para a direita */
+.hero-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #2f343d;
+  transform: translateX(-101%);
+  transition: transform .45s ease;
+}
+
+.hero-btn:hover,
+.hero-btn:focus-visible {
+  transform: translateY(-3px);
+  text-decoration: none;
+}
+
+.hero-btn:hover::before,
+.hero-btn:focus-visible::before {
+  transform: translateX(0);
+}
+
+.hero-btn i {
+  transition: transform .3s ease, color .3s ease;
+}
+
+/* Download CV: laranja -> grafite, ícone laranja "descendo" */
+.hero-btn.primary:hover,
+.hero-btn.primary:focus-visible {
+  color: #fff;
+  border-color: #ff7a57;
+  box-shadow: 0 14px 30px rgba(47,52,61,.25);
+}
+
+.hero-btn.primary:hover i,
+.hero-btn.primary:focus-visible i {
+  color: #ff7a57;
+  animation: cv-download .8s ease infinite;
+}
+
+/* Visualizar CV: branco -> grafite, ícone laranja */
+.hero-btn.secondary {
+  border-color: rgba(47,52,61,.1);
+}
+
+.hero-btn.secondary:hover,
+.hero-btn.secondary:focus-visible {
+  color: #fff;
+  border-color: #ff7a57;
+}
+
+.hero-btn.secondary:hover i,
+.hero-btn.secondary:focus-visible i {
+  color: #ff7a57;
+  transform: scale(1.15);
+}
+
+@keyframes cv-download {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+/* quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  .hero-social a,
+  .hero-btn,
+  .hero-btn::before,
+  .hero-btn i {
+    transition: none;
+    animation: none !important;
+  }
+}
