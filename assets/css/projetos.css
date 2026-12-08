@@ -412,3 +412,117 @@
   height: 100%;
   max-width: 100%;
 }
+
+/* =========================================
+   PRÓXIMOS PASSOS
+   (subseção dentro de Projetos & Cases)
+========================================= */
+
+.proximos-passos {
+  margin-top: 48px;
+  padding-top: 64px;
+  border-top: 1px solid rgba(0,0,0,.14);
+
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.proximos-passos .projetos-header h3 {
+  color: #111;
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+/* card sem imagem: começa pelo ícone */
+.passo-card .projeto-info {
+  gap: 14px;
+}
+
+.passo-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.passo-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(255,122,87,.14);
+  color: #ff7a57;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.passo-status {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  color: #ff7a57;
+  border: 1px solid rgba(255,122,87,.4);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.passo-card .projeto-info > p {
+  flex: 0;
+}
+
+.passo-porque {
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding-top: 14px;
+  flex: 1;
+}
+
+.passo-porque strong {
+  display: block;
+  color: #ff7a57;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.passo-porque p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.passos-rodape {
+  color: rgba(0,0,0,.72);
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.passos-rodape i {
+  margin-right: 8px;
+}
+
+@media (max-width: 768px) {
+  .proximos-passos {
+    margin-top: 32px;
+    padding-top: 48px;
+  }
+}
+
+.proximos-passos,
+.proximos-passos .projetos-grid {
+  width: 100%;
+}
+
+.proximos-passos .projetos-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .proximos-passos .projetos-grid {
+    grid-template-columns: 1fr;
+  }
+}
