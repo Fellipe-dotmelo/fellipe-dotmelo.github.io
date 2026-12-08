@@ -312,3 +312,51 @@
 .contact-card span {
   overflow-wrap: anywhere;
 }
+
+/* =========================================
+   CARDS DE CONTATO SIMÉTRICOS
+   2 colunas iguais, mesma altura, e-mail numa linha só
+========================================= */
+
+.contact-cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+}
+
+.contact-card {
+  padding: 18px 20px;
+  gap: 14px;
+}
+
+.contact-card i {
+  width: 30px;
+  min-width: 30px;
+  font-size: 26px;
+  text-align: center;
+}
+
+.contact-card strong {
+  font-size: 17px;
+}
+
+.contact-card span {
+  display: block;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  overflow-wrap: normal;
+}
+
+@media (max-width: 768px) {
+  .contact-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* notebooks menores: a coluna de texto fica estreita, então 1 card por linha */
+@media (min-width: 993px) and (max-width: 1199px) {
+  .contact-cards {
+    grid-template-columns: 1fr;
+  }
+}
