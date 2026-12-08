@@ -572,3 +572,22 @@
     animation: none !important;
   }
 }
+
+/* evita que a pílula expandida empurre o último botão para outra linha */
+.hero-social {
+  flex-wrap: nowrap;
+}
+
+/* telas de toque não têm hover: mantém os botões redondos */
+@media (hover: none) {
+  .hero-social a:hover,
+  .hero-social a:focus-visible {
+    max-width: 56px;
+    transform: none;
+  }
+
+  .hero-social a:hover .social-label,
+  .hero-social a:focus-visible .social-label {
+    opacity: 0;
+  }
+}
