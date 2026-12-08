@@ -239,3 +239,81 @@
         font-size:15px;
     }
 }
+/* =========================================
+   HOVER DOS CARDS DE CONTATO
+   mesma identidade dos botões do topo:
+   fundo grafite entrando da esquerda para a direita + borda laranja
+========================================= */
+
+.contact-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  text-decoration: none !important;
+}
+
+.contact-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #2f343d;
+  transform: translateX(-101%);
+  transition: transform .45s ease;
+}
+
+.contact-card:hover,
+.contact-card:focus-visible {
+  border-color: #ff7a57;
+  text-decoration: none !important;
+}
+
+.contact-card:hover::before,
+.contact-card:focus-visible::before {
+  transform: translateX(0);
+}
+
+.contact-card i {
+  transition: transform .6s ease, color .3s ease;
+}
+
+.contact-card:hover i,
+.contact-card:focus-visible i {
+  transform: rotateY(360deg);
+}
+
+.contact-card:hover span,
+.contact-card:focus-visible span {
+  color: rgba(255,255,255,.9) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-card::before,
+  .contact-card i {
+    transition: none;
+  }
+}
+
+/* página de dashboards: o quadradinho do ícone vira laranja */
+.contact-icon {
+  transition: background .3s ease;
+}
+
+.contact-card:hover .contact-icon,
+.contact-card:focus-visible .contact-icon {
+  background: #ff7a57;
+}
+
+.contact-card:hover .contact-icon i,
+.contact-card:focus-visible .contact-icon i {
+  color: #fff !important;
+}
+
+/* e-mail longo quebra de linha em vez de sair do card */
+.contact-card > div {
+  min-width: 0;
+}
+
+.contact-card span {
+  overflow-wrap: anywhere;
+}
