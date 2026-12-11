@@ -1,0 +1,184 @@
+/* =========================================
+   LAYOUT UNIFICADO (carregado por último)
+   - mesma largura e mesma margem em todas as seções
+   - sem palavras verticais
+   - mesmo padrão de cabeçalho de seção
+========================================= */
+
+:root {
+  --container: min(1200px, 90vw);
+  --h2-size: clamp(36px, 4.5vw, 56px);
+}
+
+/* fundo da página: tira a faixa branca atrás das ferramentas */
+html,
+body {
+  background: #ececec;
+}
+
+/* ---------- 1. Uma largura para tudo ---------- */
+
+.custom-navbar .container,
+.hero-container,
+#transition-ferramentas,
+.habilidades-container,
+.sobre-container,
+.sobre-experiencia,
+.xp-container,
+.projetos-container,
+.formacao-container,
+#contato .container,
+.page-footer .container {
+  width: var(--container);
+  max-width: var(--container);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* faixa de ferramentas com o mesmo respiro do topo */
+#transition-ferramentas {
+  margin-top: 0;
+  padding: 36px 0 0;
+}
+
+/* ---------- 2. Sem palavras verticais ---------- */
+
+.habilidades-side,
+.projetos-side,
+.formacao-side,
+.xp-side {
+  display: none;
+}
+
+.habilidades-container,
+.projetos-container,
+.formacao-container,
+.xp-container {
+  display: block;
+}
+
+/* ---------- 3. Um padrão de cabeçalho ---------- */
+
+.habilidades-header,
+.projetos-header,
+.xp-header,
+.section-header {
+  max-width: 760px;
+}
+
+.habilidades-header h2,
+.projetos-header h2,
+.xp-header h2,
+.section-header h2,
+.contact-content h2,
+.sobre-content h2.sobre-title {
+  font-size: var(--h2-size);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.5px;
+  margin-bottom: 18px;
+}
+
+.habilidades-header p,
+.projetos-header p,
+.xp-header p,
+.section-header p {
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 0;
+}
+
+/* espaço igual entre cabeçalho e conteúdo */
+.habilidades-header,
+.projetos-header,
+.xp-header,
+.section-header {
+  margin-bottom: 48px;
+}
+
+.xp-header p {
+  margin-bottom: 0;
+}
+
+/* cabeçalho da Formação (fundo claro) */
+.section-header .section-badge {
+  display: inline-flex;
+  background: rgba(255,122,87,.10);
+  border: 1px solid rgba(255,122,87,.18);
+  color: #ff7a57;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  margin-bottom: 22px;
+}
+
+.section-header h2 {
+  color: #2f343d;
+}
+
+.section-header p {
+  color: rgba(47,52,61,.72);
+}
+
+.formacao-content {
+  gap: 48px;
+}
+
+.formacao-content .section-header {
+  margin-bottom: 0;
+}
+
+/* "Próximos passos" é subtítulo dentro de Projetos */
+.proximos-passos .projetos-header {
+  margin-bottom: 0;
+}
+
+/* Sobre: título no mesmo tamanho dos demais */
+.sobre-content h2.sobre-title {
+  font-size: clamp(32px, 3.6vw, 44px);
+}
+
+/* "Atuação em sistemas hospitalares" alinhado ao container */
+.sobre-subtitle {
+  font-size: 28px;
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 768px) {
+  :root {
+    --container: 88vw;
+  }
+
+  .habilidades-header,
+  .projetos-header,
+  .xp-header,
+  .section-header {
+    margin-bottom: 36px;
+  }
+
+  .sobre-content h2.sobre-title {
+    font-size: 30px;
+  }
+}
+
+/* Formação: 6 cards em 3 + 3 (simétrico) */
+.formacao-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 992px) {
+  .formacao-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 576px) {
+  .formacao-grid {
+    grid-template-columns: 1fr;
+  }
+}
