@@ -33,8 +33,8 @@
     <link rel="stylesheet" href="assets/css/sobre.css?v=20261207">
     <link rel="stylesheet" href="assets/css/habilidades.css?v=20261207">
     <link rel="stylesheet" href="assets/css/hero.css?v=20261207b">
-    <link rel="stylesheet" href="assets/css/navbar.css?v=20261207">
-    <link rel="stylesheet" href="assets/css/experiencias.css?v=20261207">
+    <link rel="stylesheet" href="assets/css/navbar.css?v=20261211">
+    <link rel="stylesheet" href="assets/css/carreira.css?v=20261211b">
 
     <!-- Ícones -->
     <script src="https://kit.fontawesome.com/24defec40b.js" crossorigin="anonymous" defer></script>
@@ -69,6 +69,12 @@
             <li>
                 <a href="#sobre" class="nav-link">
                     Sobre
+                </a>
+            </li>
+
+            <li>
+                <a href="#experiencia" class="nav-link">
+                    Experiência
                 </a>
             </li>
 
@@ -590,6 +596,126 @@
     </div>
 
 </section>
+
+<!-- =========================================
+     EXPERIÊNCIA PROFISSIONAL
+========================================= -->
+
+<section id="experiencia" class="xp-section">
+
+    <div class="xp-container">
+
+        <div class="xp-side">
+            <span class="xp-vertical">CARREIRA</span>
+        </div>
+
+        <div class="xp-content">
+
+            <div class="xp-header">
+                <span class="xp-badge">TRAJETÓRIA PROFISSIONAL</span>
+                <h2>Por onde passei</h2>
+                <p>
+                    Mais de 5 anos em Tecnologia da Informação, do suporte e monitoramento de
+                    infraestrutura até a análise de sistemas e dados em ambiente hospitalar.
+                </p>
+            </div>
+
+            <ul class="xp-card">
+                <li class="xp-item">
+                    <div class="xp-logo"><img src="assets/img/img-empresas/home.webp" alt="Logo Hospital HOME" width="192" height="96" loading="lazy"></div>
+                    <div>
+                        <p class="xp-company">HOME – Hospital Ortopédico e Medicina Especializada</p>
+                        <p class="xp-role">Sistemas hospitalares · Tasy EMR · Oracle</p>
+                        <ul class="xp-roles">
+                            <li class="atual"><strong>Analista de Sistemas Pleno<span class="xp-pill">Atual</span></strong><span data-inicio="2026-06" data-fim="atual"></span></li>
+                            <li><strong>Analista de Sistemas Júnior</strong><span data-inicio="2025-06" data-fim="2026-06"></span></li>
+                        </ul>
+                    </div>
+                    <div class="xp-meta">
+                        <p class="xp-period" data-inicio="2025-06" data-fim="atual"></p>
+                        <p class="xp-place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Brasília</p>
+                    </div>
+                </li>
+                <li class="xp-item">
+                    <div class="xp-logo"><img src="assets/img/img-empresas/saitec.webp" alt="Logo Saitec" width="192" height="96" loading="lazy"></div>
+                    <div>
+                        <p class="xp-company">Saitec</p>
+                        <p class="xp-role">Analista de Suporte Técnico</p>
+                    </div>
+                    <div class="xp-meta">
+                        <p class="xp-period" data-inicio="2024-11" data-fim="2025-06"></p>
+                        <p class="xp-place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Brasília</p>
+                    </div>
+                </li>
+                <li class="xp-item">
+                    <div class="xp-logo"><img src="assets/img/img-empresas/dss.webp" alt="Logo DSS" width="192" height="96" loading="lazy"></div>
+                    <div>
+                        <p class="xp-company">DSS</p>
+                        <p class="xp-role">Técnico NOC e Help Desk</p>
+                    </div>
+                    <div class="xp-meta">
+                        <p class="xp-period" data-inicio="2024-05" data-fim="2024-11"></p>
+                        <p class="xp-place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Brasília</p>
+                    </div>
+                </li>
+                <li class="xp-item">
+                    <div class="xp-logo"><img src="assets/img/img-empresas/uniao.webp" alt="Logo União Brasil" width="192" height="96" loading="lazy"></div>
+                    <div>
+                        <p class="xp-company">União Brasil</p>
+                        <p class="xp-role">Assistente de TI · Power BI</p>
+                    </div>
+                    <div class="xp-meta">
+                        <p class="xp-period" data-inicio="2023-10" data-fim="2024-03"></p>
+                        <p class="xp-place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Brasília</p>
+                    </div>
+                </li>
+                <li class="xp-item">
+                    <div class="xp-logo"><img src="assets/img/img-empresas/vert.webp" alt="Logo Vert Analytics" width="192" height="96" loading="lazy"></div>
+                    <div>
+                        <p class="xp-company">Vert</p>
+                        <p class="xp-role">Técnico de Suporte Help Desk e NOC</p>
+                    </div>
+                    <div class="xp-meta">
+                        <p class="xp-period" data-inicio="2020-04" data-fim="2023-10"></p>
+                        <p class="xp-place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Brasília</p>
+                    </div>
+                </li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+  // Escreve os períodos ("jun 2025 · atual") e o tempo total da empresa atual,
+  // que se atualiza sozinho a cada mês.
+  (function () {
+    const meses = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+    const fmt = v => { const [a, m] = v.split('-').map(Number); return meses[m - 1] + ' ' + a; };
+    const duracao = (ini, fim) => {
+      const [a1, m1] = ini.split('-').map(Number);
+      const hoje = new Date();
+      const [a2, m2] = fim === 'atual' ? [hoje.getFullYear(), hoje.getMonth() + 1] : fim.split('-').map(Number);
+      const total = (a2 - a1) * 12 + (m2 - m1);
+      const anos = Math.floor(total / 12), ms = total % 12;
+      const partes = [];
+      if (anos) partes.push(anos + (anos > 1 ? ' anos' : ' ano'));
+      if (ms) partes.push(ms + (ms > 1 ? ' meses' : ' mês'));
+      return partes.join(' e ') || 'menos de 1 mês';
+    };
+    document.querySelectorAll('#experiencia [data-inicio]').forEach(el => {
+      const ini = el.dataset.inicio, fim = el.dataset.fim;
+      const temCargos = el.closest('.xp-item').querySelector('.xp-roles');
+      if (el.classList.contains('xp-period') && temCargos) {
+        el.textContent = duracao(ini, fim);          // empresa com promoção: tempo total
+      } else {
+        el.textContent = fmt(ini) + ' · ' + (fim === 'atual' ? 'atual' : fmt(fim));
+      }
+    });
+  })();
+</script>
 
 <!-- =========================================
      PROJETOS

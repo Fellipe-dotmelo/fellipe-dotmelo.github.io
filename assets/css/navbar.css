@@ -309,3 +309,49 @@ html {
   outline: 2px solid #ff7a57;
   outline-offset: 3px;
 }
+
+/* 7 itens no menu: compacta em telas médias para não quebrar linha */
+@media (min-width: 769px) and (max-width: 1200px) {
+  .custom-navbar .nav {
+    gap: 18px;
+  }
+
+  .custom-navbar .nav-link {
+    font-size: 12px;
+    letter-spacing: .5px;
+  }
+}
+
+/* tablets: usa o menu ☰ (com 7 itens o menu em linha não cabe) */
+@media (min-width: 769px) and (max-width: 992px) {
+  .custom-navbar .navbar-toggler {
+    display: block;
+  }
+
+  .custom-navbar .nav {
+    position: fixed;
+    top: 78px;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    gap: 24px;
+    background: rgba(15,15,15,.96);
+    backdrop-filter: blur(16px);
+    padding: 36px 0;
+    border-top: 1px solid rgba(255,255,255,.04);
+    transform: translateY(-120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .3s ease, opacity .3s ease;
+  }
+
+  .custom-navbar .nav.show {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .custom-navbar .nav-link {
+    font-size: 14px;
+  }
+}

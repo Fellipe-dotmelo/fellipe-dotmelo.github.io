@@ -1,0 +1,300 @@
+/* =========================================
+   EXPERIÊNCIA PROFISSIONAL ("por onde passei")
+========================================= */
+
+.xp-section {
+  background: #ececec;
+  padding: 120px 0;
+}
+
+.xp-container {
+  width: min(1300px, 92vw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 50px;
+}
+
+/* palavra vertical, como em Habilidades/Projetos/Formação */
+.xp-side {
+  display: flex;
+  justify-content: center;
+}
+
+.xp-vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: clamp(54px, 8vw, 92px);
+  font-weight: 800;
+  letter-spacing: 12px;
+  color: #2f343d;
+  opacity: .95;
+}
+
+/* cabeçalho */
+.xp-badge {
+  display: inline-flex;
+  background: rgba(255,122,87,.10);
+  border: 1px solid rgba(255,122,87,.18);
+  color: #ff7a57;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  margin-bottom: 22px;
+}
+
+.xp-header h2 {
+  color: #2f343d;
+  font-size: clamp(38px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.xp-header p {
+  color: rgba(47,52,61,.72);
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 720px;
+  margin-bottom: 36px;
+}
+
+/* card com a lista */
+.xp-card {
+  background: #fff;
+  border: 1px solid rgba(47,52,61,.08);
+  border-radius: 22px;
+  padding: 8px 32px;
+  list-style: none;
+  margin: 0;
+}
+
+.xp-item {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  gap: 22px;
+  align-items: start;
+  padding: 24px 0;
+  border-top: 1px solid rgba(47,52,61,.08);
+  transition: transform .25s ease;
+}
+
+.xp-item:first-child {
+  border-top: 0;
+}
+
+.xp-item:hover {
+  transform: translateX(6px);
+}
+
+/* quadro do logo (2:1) */
+.xp-logo {
+  width: 96px;
+  height: 48px;
+  border-radius: 12px;
+  background: #f6f6f7;
+  border: 1px solid rgba(47,52,61,.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.xp-logo.dark {
+  background: #2f343d;
+  border-color: #2f343d;
+}
+
+.xp-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* textos */
+.xp-company {
+  color: #1d2025;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.xp-role {
+  color: rgba(47,52,61,.68);
+  font-size: 15px;
+  margin: 4px 0 0;
+}
+
+.xp-meta {
+  text-align: right;
+}
+
+.xp-period {
+  color: rgba(47,52,61,.68);
+  font-size: 14px;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.xp-place {
+  color: #2f343d;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 6px 0 0;
+  white-space: nowrap;
+}
+
+.xp-place i {
+  color: #ff7a57;
+  margin-right: 5px;
+}
+
+.xp-pill {
+  display: inline-block;
+  background: rgba(255,122,87,.14);
+  color: #c4532f;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-left: 8px;
+  vertical-align: 2px;
+}
+
+/* linha do tempo da promoção */
+.xp-roles {
+  position: relative;
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0 0 0 24px;
+}
+
+.xp-roles::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 9px;
+  bottom: 9px;
+  width: 2px;
+  background: rgba(47,52,61,.15);
+}
+
+.xp-roles li {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 2px 0;
+}
+
+.xp-roles li::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #b8bcc2;
+}
+
+.xp-roles li.atual::before {
+  background: #ff7a57;
+  border-color: #ff7a57;
+  box-shadow: 0 0 0 4px rgba(255,122,87,.18);
+}
+
+.xp-roles strong {
+  color: #2f343d;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.xp-roles li.atual strong {
+  color: #1d2025;
+  font-weight: 700;
+}
+
+.xp-roles span {
+  color: rgba(47,52,61,.62);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.xp-promo {
+  color: #ff7a57;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 4px 0 10px;
+}
+
+.xp-promo i {
+  margin-right: 4px;
+}
+
+/* responsivo */
+@media (max-width: 992px) {
+  .xp-container {
+    grid-template-columns: 1fr;
+  }
+
+  .xp-side {
+    justify-content: flex-start;
+  }
+
+  .xp-vertical {
+    writing-mode: initial;
+    transform: none;
+    letter-spacing: 2px;
+    font-size: clamp(34px, 11vw, 54px);
+  }
+}
+
+@media (max-width: 768px) {
+  .xp-section {
+    padding: 90px 0;
+  }
+
+  .xp-card {
+    padding: 4px 18px;
+  }
+
+  .xp-item {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .xp-meta {
+    text-align: left;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .xp-place {
+    margin: 0;
+  }
+
+  .xp-roles li {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .xp-item:hover {
+    transform: none;
+  }
+}
+
+.xp-roles li.xp-promo-li::before {
+  display: none;
+}
+
+/* sem a linha de promoção: espaço entre os dois cargos */
+.xp-roles li + li {
+  margin-top: 12px;
+}
