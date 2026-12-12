@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fellipe Melo | Currículo</title>
+<meta name="description" content="Currículo de Fellipe Melo, Analista de Sistemas e Analista de Dados com atuação em ambientes hospitalares.">
+<link rel="icon" href="assets/img/img-favicon/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Poppins:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --ink-2: #333;
+    --faixa: #e3e3e3;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "DM Sans", Arial, sans-serif;
+    color: var(--ink);
+    background: #ececec;
+    font-size: 9.5pt;
+    line-height: 1.38;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* barra de ações (só na tela) */
+  .acoes {
+    max-width: 210mm;
+    margin: 24px auto 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 0 4px;
+  }
+  .acoes a { color: #4a4f57; text-decoration: none; font-size: 14px; font-weight: 500; }
+  .acoes a:hover { color: #c4532f; }
+  .acoes button {
+    font: 600 14px "DM Sans", Arial, sans-serif;
+    background: #ff7a57;
+    color: #fff;
+    border: 0;
+    border-radius: 10px;
+    padding: 11px 20px;
+    cursor: pointer;
+  }
+  .acoes button:hover { background: #c4532f; }
+
+  /* folha A4 */
+  .folha {
+    width: 210mm;
+    margin: 0 auto 40px;
+    background: #fff;
+    padding: 13mm 15mm;
+    box-shadow: 0 10px 40px rgba(0,0,0,.08);
+  }
+
+  /* cabeçalho centralizado, como no currículo original */
+  header { text-align: center; margin-bottom: 10px; }
+  h1 { font-size: 19pt; font-weight: 700; letter-spacing: .01em; text-transform: uppercase; line-height: 1.15; }
+  .cargo { font-size: 11pt; font-weight: 600; text-transform: uppercase; margin-top: 4px; }
+  .contatos { margin-top: 6px; font-size: 8.5pt; color: var(--ink-2); line-height: 1.5; }
+  .contatos a { color: inherit; }
+  .contatos .sep { margin: 0 4px; }
+
+  /* títulos de seção: faixa cinza + Poppins itálico */
+  h2 {
+    font-family: "Poppins", Arial, sans-serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 10.5pt;
+    text-transform: uppercase;
+    letter-spacing: .01em;
+    background: var(--faixa);
+    padding: 3px 10px;
+    margin: 12px 0 6px;
+    break-after: avoid;
+  }
+
+  .resumo { text-align: justify; }
+
+  .item { margin-bottom: 7px; break-inside: avoid; }
+  .item:last-child { margin-bottom: 0; }
+  .titulo { font-weight: 700; }
+  .linha { color: var(--ink-2); }
+  .subcargos { margin: 1px 0 2px 12px; }
+  .subcargos div { color: var(--ink-2); }
+  .subcargos b { font-weight: 600; color: var(--ink); }
+
+  ul { margin: 2px 0 0 14px; }
+  li { margin-bottom: 1px; padding-left: 2px; break-inside: avoid; }
+  li b { font-weight: 600; }
+
+  @page { size: A4; margin: 12mm 0 11mm; }
+
+  @media print {
+    body { background: #fff; }
+    .acoes { display: none; }
+    .folha { margin: 0; box-shadow: none; padding-top: 0; padding-bottom: 0; }
+  }
+
+  @media screen and (max-width: 820px) {
+    .folha { width: auto; margin: 0 12px 24px; padding: 26px 20px; }
+    .acoes { margin: 16px 12px 12px; }
+    .resumo { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="acoes">
+  <a href="index.html">← Voltar ao portfólio</a>
+  <button type="button" onclick="window.print()">Baixar PDF</button>
+</div>
+
+<main class="folha">
+
+  <header>
+    <h1>Fellipe Wendel Melo da Silva</h1>
+    <div class="cargo">Analista de Sistemas | Analista de Dados</div>
+    <div class="contatos">
+      <a href="mailto:fellipe.scontato@gmail.com">fellipe.scontato@gmail.com</a><span class="sep">|</span><a href="https://www.linkedin.com/in/fellipesmelo">linkedin.com/in/fellipesmelo</a><span class="sep">|</span><a href="https://fellipe-dotmelo.github.io">fellipe-dotmelo.github.io</a><br>
+      <a href="https://api.whatsapp.com/send?phone=5561985612400">WhatsApp: (61) 98561-2400</a><span class="sep">|</span>Brasília – DF
+    </div>
+  </header>
+
+  <h2>Resumo profissional</h2>
+  <p class="resumo">Analista de Sistemas Pleno com mais de 5 anos de experiência em Tecnologia da Informação, quase todos em ambientes hospitalares. Comecei no suporte a sistemas e infraestrutura, participando de diversas implantações e aprendendo os fluxos e processos de um hospital. Hoje atuo com Tasy EMR em levantamento de requisitos, definição de processos, parametrização, integrações e testes funcionais, e desenvolvo consultas SQL/PLSQL, relatórios e indicadores em Oracle e Power BI para apoiar a tomada de decisão. Na consultoria, estruturo data warehouses e dashboards que buscam dados direto das fontes. Perfil orientado à resolução de problemas, à confiabilidade dos sistemas e à evolução de soluções digitais para a saúde.</p>
+
+  <h2>Formação acadêmica</h2>
+  <div class="item">
+    <div class="titulo">Big Data para Data Analytics e Business Intelligence</div>
+    <div class="linha">Universidade Católica de Brasília | Janeiro de 2024 - Dezembro de 2024</div>
+    <ul>
+      <li>Foco em análise, modelagem e gestão estratégica de dados para apoiar decisões.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="titulo">Tecnólogo em Análise e Desenvolvimento de Sistemas</div>
+    <div class="linha">Universidade Estácio de Sá | Janeiro de 2023 - Dezembro de 2024</div>
+    <ul>
+      <li>Programação, banco de dados, engenharia de software, redes e metodologias ágeis.</li>
+    </ul>
+  </div>
+
+  <h2>Experiência profissional</h2>
+
+  <div class="item">
+    <div class="titulo">HOME – Hospital Ortopédico e Medicina Especializada - Analista de Sistemas | Junho de 2025 - Atual</div>
+    <div class="subcargos">
+      <div><b>Analista de Sistemas Pleno</b> | Junho de 2026 - Atual</div>
+      <div><b>Analista de Sistemas Júnior</b> | Junho de 2025 - Junho de 2026</div>
+    </div>
+    <ul>
+      <li><b>Análise funcional e investigação de falhas:</b> análise de inconsistências do sistema, identificação de causas, avaliação de cenários e acompanhamento das soluções.</li>
+      <li><b>Levantamento de requisitos e definição de processos:</b> identificação das necessidades dos usuários, análise dos fluxos institucionais e proposição de ajustes no uso dos sistemas hospitalares.</li>
+      <li><b>Consultas, relatórios e indicadores:</b> criação e manutenção de consultas SQL/PLSQL em banco Oracle e de relatórios assistenciais e gerenciais que apoiam a gestão.</li>
+      <li><b>Parametrização e testes funcionais:</b> ajustes de parametrização no Tasy e validação após atualizações de versão e novas funcionalidades, encaminhando ao fornecedor o que depende de correção.</li>
+      <li><b>Sustentação e integrações:</b> suporte ao Overmind, às integrações e aos sistemas em geral.</li>
+      <li><b>Sustentação de BI:</b> sustentação dos dashboards em Power BI utilizados pelas áreas.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="titulo">Consultoria em Análise de Dados - Freelance | Fevereiro de 2025 - Atual</div>
+    <ul>
+      <li>Montagem de data warehouse para buscar informações atualizadas direto das fontes, sem depender de planilhas ou bases estáticas.</li>
+      <li>Extração e transformação de dados de diversas fontes, como SQL Server, Excel, CSV e textos.</li>
+      <li>Desenvolvimento de dashboards interativos no Power BI, com DAX e Power Query, e de relatórios de KPIs.</li>
+      <li>Orientação sobre métricas e estruturação de dados, com proposição de melhorias de processos.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="titulo">Saitec - Analista de Suporte Técnico | Novembro de 2024 - Junho de 2025</div>
+    <ul>
+      <li>Suporte à infraestrutura de TI hospitalar: servidores Linux, servidores de impressão e redes.</li>
+      <li>Suporte a ambientes DICOM na radiologia e resolução de incidentes críticos.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="titulo">DSS - Técnico NOC e Help Desk | Maio de 2024 - Novembro de 2024</div>
+    <ul>
+      <li>Monitoramento de ativos críticos de redes com Zabbix e Grafana, análise de alertas e escalonamento de incidentes.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="titulo">União Brasil - Assistente de TI | Outubro de 2023 - Março de 2024</div>
+    <ul>
+      <li>Desenvolvimento de dashboards em Power BI para indicadores institucionais.</li>
+      <li>Criação de relatórios com SQL Server e Python para suporte à tomada de decisão.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="titulo">Datama - Analista de Suporte de TI (Autônomo) | Junho de 2022 - Dezembro de 2023</div>
+    <ul>
+      <li>Suporte a sistemas de visualização de exames e laudos em radiologia e a ambientes DICOM, incluindo a migração para sistemas web.</li>
+      <li>Configuração de servidores de impressão, suporte a servidores Linux e gerenciamento de Active Directory.</li>
+    </ul>
+  </div>
+
+  <div class="item">
+    <div class="titulo">Vert - Técnico de Suporte Help Desk e NOC | Abril de 2020 - Outubro de 2023</div>
+    <ul>
+      <li>Suporte aos sistemas hospitalares MV e Tasy, com aprendizado dos fluxos e processos assistenciais e administrativos.</li>
+      <li>Participação em diversas implantações de sistemas hospitalares.</li>
+      <li>Monitoramento de servidores e redes, registro e escalonamento de incidentes.</li>
+    </ul>
+  </div>
+
+  <h2>Projetos relevantes</h2>
+  <ul>
+    <li><b>Assinatura digital:</b> análise de processos, testes funcionais, acompanhamento da integração e das pendências de assinatura, além de orientação e treinamento de usuários.</li>
+    <li><b>Otimização de processos hospitalares:</b> investigação de falhas na conferência de medicamentos e materiais, ajustes de parametrização e encaminhamento de inconsistências residuais ao fornecedor com evidências técnicas.</li>
+    <li><b>Indicadores assistenciais:</b> desenvolvimento de relatórios para monitoramento do tempo de triagem e identificação de pacientes de primeira consulta, apoiando o acompanhamento gerencial.</li>
+    <li><b>Business Intelligence:</b> desenvolvimento de dashboards em Power BI e SQL Server para RH, Vendas, Logística e Faturamento, com indicadores de turnover, desempenho comercial, ticket médio, entregas, atrasos e devoluções.</li>
+    <li><b>Infraestrutura e integração hospitalar:</b> monitoramento de ambientes críticos com Zabbix e Grafana, implantação de sistemas ERP, configuração de redes e servidores e integração DICOM com equipamentos de radiologia.</li>
+  </ul>
+
+  <h2>Formação complementar</h2>
+  <ul>
+    <li>Formação em Data Analytics – Yto Nihon (234h)</li>
+    <li>Técnico em Informática – Escola Técnica de Ceilândia (1300h)</li>
+    <li>Administrador de Banco de Dados – IFRS (200h)</li>
+    <li>Certificados: Análise de Dados (Python e Pandas), SQL Server e Power BI</li>
+    <li>Em andamento: SQL Impressionador e Claude – Hashtag Treinamentos</li>
+  </ul>
+
+  <h2>Habilidades técnicas</h2>
+  <ul>
+    <li><b>Línguas:</b> Inglês – Intermediário (B1)</li>
+    <li><b>Dados e BI:</b> Power BI (DAX, Power Query), data warehouse, Excel Avançado, Python (Pandas)</li>
+    <li><b>Banco de dados:</b> SQL e PL/SQL, Oracle, SQL Server, SQL Developer</li>
+    <li><b>Sistemas e infraestrutura:</b> Tasy EMR, MV, Overmind, integrações, DICOM, Linux, Zabbix, Grafana, ITSM</li>
+    <li><b>Soft Skills:</b> Análise de Dados, Storytelling, Comunicação, Otimização de Processos</li>
+  </ul>
+
+</main>
+
+</body>
+</html>
