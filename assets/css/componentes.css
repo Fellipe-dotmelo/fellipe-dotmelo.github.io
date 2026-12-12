@@ -1,0 +1,245 @@
+/* =========================================
+   FASE 2 — PADRÃO DE COMPONENTES
+   (carregado depois de layout.css)
+========================================= */
+
+:root {
+  /* cores */
+  --brand: #ff7a57;
+  --brand-dark: #c4532f;          /* laranja legível sobre fundo claro */
+  --brand-tint: rgba(255,122,87,.12);
+  --ink: #1d2025;                 /* texto principal em fundo claro/laranja */
+  --ink-2: rgba(29,32,37,.72);    /* texto de apoio em fundo claro/laranja */
+  --on-dark: #ffffff;             /* texto principal em fundo escuro */
+  --on-dark-2: rgba(255,255,255,.72);
+  --graphite: #2f343d;
+  --card-dark: #151515;
+  --line-dark: rgba(255,255,255,.08);
+  --line-light: rgba(29,32,37,.08);
+
+  /* arredondamentos */
+  --r-sm: 10px;
+  --r-md: 18px;
+  --r-pill: 999px;
+
+  /* tipografia */
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ---------- Fonte única ---------- */
+
+body,
+button,
+input,
+.custom-navbar .nav-link,
+h1, h2, h3, h4, h5, h6, p, span, strong, small, li, a {
+  font-family: var(--font);
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -.02em;
+}
+
+/* ---------- Cores de texto ---------- */
+
+.hero-content h1,
+.xp-header h2,
+.section-header h2,
+.habilidades-header h2,
+.projetos-header h2,
+.proximos-passos .projetos-header h3 {
+  color: var(--ink);
+}
+
+.hero-content p,
+.xp-header p,
+.section-header p,
+.habilidades-header p,
+.projetos-header p {
+  color: var(--ink-2);
+}
+
+/* ---------- Etiquetas de seção (badge) ---------- */
+
+.hero-badge,
+.sobre-badge,
+.xp-badge,
+.section-badge,
+.contact-badge,
+.habilidades-badge,
+.projetos-badge {
+  font-size: 12px !important;
+  font-weight: 700;
+  letter-spacing: .08em;
+  padding: 8px 14px !important;
+  border-radius: var(--r-pill) !important;
+  margin-bottom: 20px;
+}
+
+/* em fundo claro ou escuro: laranja claro */
+.hero-badge,
+.sobre-badge,
+.xp-badge,
+.section-badge,
+.contact-badge {
+  background: var(--brand-tint) !important;
+  border: 1px solid rgba(255,122,87,.24) !important;
+  color: var(--brand) !important;
+}
+
+.xp-badge,
+.section-badge,
+.hero-badge {
+  color: var(--brand-dark) !important;
+}
+
+/* em fundo laranja: grafite claro */
+.habilidades-badge,
+.projetos-badge {
+  background: rgba(29,32,37,.10) !important;
+  border: 1px solid rgba(29,32,37,.12) !important;
+  color: var(--ink) !important;
+}
+
+/* ---------- Selos de status (Atual, Estudando agora, Em andamento) ---------- */
+
+.xp-pill,
+.passo-status,
+.course-item small.em-andamento {
+  font-size: 11px !important;
+  font-weight: 700;
+  letter-spacing: .02em;
+  padding: 4px 10px !important;
+  border-radius: var(--r-pill);
+  border: 0 !important;
+  background: var(--brand-tint) !important;
+}
+
+.passo-status { color: var(--brand) !important; }
+.xp-pill,
+.course-item small.em-andamento { color: var(--brand-dark) !important; }
+
+/* ---------- Cards escuros: um só padrão ---------- */
+
+.habilidade-card,
+.projeto-card,
+.formacao-card,
+.contact-card {
+  background: var(--card-dark) !important;
+  border: 1px solid var(--line-dark) !important;
+  border-radius: var(--r-md) !important;
+}
+
+.habilidade-card,
+.projeto-card {
+  box-shadow: 0 12px 32px rgba(0,0,0,.16);
+}
+
+/* cards translúcidos do Sobre (fundo grafite) */
+.experiencia-item {
+  background: rgba(255,255,255,.05) !important;
+  border: 1px solid var(--line-dark) !important;
+  border-radius: var(--r-md) !important;
+}
+
+/* cards claros */
+.xp-card {
+  border-radius: var(--r-md) !important;
+  border: 1px solid var(--line-light) !important;
+}
+
+.course-item {
+  border-radius: 14px !important;
+  border: 1px solid var(--line-light) !important;
+}
+
+/* ícone dos cards: mesmo quadrado em todos */
+.habilidade-icon,
+.experiencia-icon,
+.passo-icon {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px;
+  border-radius: 12px !important;
+  background: var(--brand-tint) !important;
+  border: 0 !important;
+  color: var(--brand) !important;
+  font-size: 20px !important;
+}
+
+.habilidade-icon i,
+.experiencia-icon i,
+.passo-icon i {
+  font-size: 20px !important;
+  color: var(--brand) !important;
+}
+
+/* ---------- Título e texto dos cards: um só estilo ---------- */
+
+.habilidade-card h4,
+.experiencia-item h4,
+.projetos-section .projeto-card h4,
+.formacao-card h4,
+.formacao-card h3 {
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -.01em !important;
+  text-transform: none !important;
+  color: var(--on-dark) !important;
+  margin: 0 0 8px !important;
+}
+
+.habilidade-card p,
+.experiencia-item p,
+.projeto-info p,
+.passo-porque p {
+  font-size: 15px !important;
+  line-height: 1.65 !important;
+  color: var(--on-dark-2) !important;
+}
+
+/* instituição na Formação: texto de apoio, sem caixa alta */
+.formacao-card p {
+  font-size: 14px !important;
+  color: var(--on-dark-2) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+/* micro-rótulo laranja dos cards (DATAVIZ, PYTHON, CURSO...) */
+.habilidade-tag,
+.projeto-tag,
+.formacao-tag {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .1em !important;
+  color: var(--brand) !important;
+  margin-bottom: 10px;
+}
+
+/* tags de tecnologia (POWER BI, SQL...) */
+.projeto-stack li {
+  border-radius: 6px !important;
+  font-size: 11px !important;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+/* botão "Visualizar" dos projetos */
+.projeto-info a {
+  border-radius: 12px !important;
+}
+
+/* ---------- Cabeçalho interno do Sobre ---------- */
+
+.sobre-content h2.sobre-title,
+.sobre-subtitle,
+.contact-content h2 {
+  color: var(--on-dark);
+}
+
+.sobre-content p,
+.contact-content p {
+  color: var(--on-dark-2);
+}
