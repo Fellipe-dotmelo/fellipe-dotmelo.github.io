@@ -167,3 +167,80 @@
 .contact-map iframe {
   filter: invert(.9) hue-rotate(180deg) saturate(.6) brightness(.95);
 }
+
+/* =========================================================
+   PADRÃO DE TEXTO (todas as telas)
+   - tudo alinhado à esquerda, inclusive no celular
+   - títulos de seção, subtítulos e parágrafos com a mesma escala
+========================================================= */
+
+/* 1. Alinhamento: esquerda em qualquer largura */
+.hero-content,
+.hero-content h1,
+.hero-content p,
+.sobre-content,
+.sobre-content h2,
+.sobre-content p,
+.sobre-section,
+.sobre-section h2,
+.sobre-section h3,
+.sobre-section p {
+  text-align: left !important;
+}
+
+/* 2. Escala de títulos (hierarquia)
+   H1  título principal do topo ......... até 72px (definido no hero)
+   H2  título de cada seção ............. até 44px
+   H3  subtítulo dentro de uma seção .... até 28px
+   H4  título de card ................... 20px (componentes.css) */
+section h2,
+.sobre-section h2.sobre-title {
+  font-size: clamp(32px, 3.1vw, 44px) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.02em;
+}
+
+.sobre-section h3.sobre-subtitle,
+.proximos-passos .projetos-header h3 {
+  font-size: clamp(22px, 2vw, 28px) !important;
+  line-height: 1.25 !important;
+  font-weight: 800 !important;
+}
+
+/* 4. Parágrafos de abertura e do Sobre: mesma largura, tamanho e entrelinha */
+section h2 + p,
+.proximos-passos h3 + p,
+.sobre-section .sobre-content p,
+.contact-section .contact-content > p {
+  max-width: 720px !important;
+  font-size: 18px !important;
+  line-height: 1.8 !important;
+}
+
+@media (max-width: 768px) {
+  .hero-buttons,
+  .hero-social {
+    justify-content: flex-start !important;
+  }
+
+  section h2 + p,
+  .proximos-passos h3 + p,
+  .sobre-section .sobre-content p,
+  .contact-section .contact-content > p,
+  .hero-content p {
+    font-size: 16px !important;
+    line-height: 1.75 !important;
+  }
+}
+
+/* etiquetas acompanham o texto (esquerda) também no celular */
+.sobre-content,
+.hero-content {
+  align-items: flex-start !important;
+}
+.sobre-badge,
+.hero-badge {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+  align-self: flex-start !important;
+}
