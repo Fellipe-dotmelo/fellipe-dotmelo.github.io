@@ -19,76 +19,105 @@
     <meta property="og:image" content="https://fellipe-dotmelo.github.io/assets/img/og-cover.jpg">
     <meta name="twitter:card" content="summary_large_image">
 
-    <!-- CSS -->
+    <!-- CSS (mesmo padrão da página inicial) -->
     <link rel="stylesheet" href="assets/css/steller.css?v=20261207">
     <link rel="stylesheet" href="assets/css/navbar.css?v=20261211">
-    <link rel="stylesheet" href="assets/css/dashboards.css?v=20261207">
-    <link rel="stylesheet" href="assets/css/contato2.css?v=20261207c">
+    <link rel="stylesheet" href="assets/css/contato.css?v=20261207d">
+    <link rel="stylesheet" href="assets/css/layout.css?v=20261211">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="assets/css/componentes.css?v=20261212">
+    <link rel="stylesheet" href="assets/css/identidade.css?v=20261212b">
+    <link rel="stylesheet" href="assets/css/dashboards-v2.css?v=20261212">
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <!-- Ícones -->
+    <script src="https://kit.fontawesome.com/24defec40b.js" crossorigin="anonymous" defer></script>
 
 </head>
-
-<body>
-
-    <!-- =========================================
-         NAVBAR
-    ========================================== -->
+<body id="top">
 
     <nav class="custom-navbar">
-
         <div class="container">
-
-            <!-- LOGO -->
-            <a href="index.html" class="logo">
-
+            <a href="index.html" class="logo" aria-label="Início">
                 <img src="assets/img/logo.webp" alt="FM Dados" width="360" height="240">
-
             </a>
-
-            <!-- MENU -->
             <ul class="nav" id="navMenu">
-
-                <li>
-                    <a href="index.html" class="nav-link">
-                        Home
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#contato" class="nav-link">
-                        Contato
-                    </a>
-                </li>
-
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#experiencia" class="nav-link">Experiência</a></li>
+                <li><a href="index.html#projetos" class="nav-link">Projetos</a></li>
+                <li><a href="#dashboards" class="nav-link active">Dashboards</a></li>
+                <li><a href="#contato" class="nav-link">Contato</a></li>
             </ul>
-
-            <!-- MOBILE -->
             <button class="navbar-toggler" id="menuToggle" type="button" aria-label="Abrir menu" aria-controls="navMenu" aria-expanded="false">
-
                 <i class="fa-solid fa-bars"></i>
-
             </button>
-
         </div>
-
     </nav>
+
+<script>
+  const toggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('navMenu');
+  const navbar = document.querySelector('.custom-navbar');
+
+  // Abre/fecha o menu no celular
+  toggle.addEventListener('click', () => {
+    const aberto = nav.classList.toggle('show');
+    toggle.setAttribute('aria-expanded', aberto);
+  });
+
+  // Fecha o menu ao clicar em um link
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('show');
+    toggle.setAttribute('aria-expanded', false);
+  }));
+
+  // Navbar mais escura ao rolar
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  // Destaca no menu a seção visível (scrollspy)
+  document.addEventListener('DOMContentLoaded', () => {
+    const links = [...nav.querySelectorAll('.nav-link')];
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('section[id]').forEach(sec => observer.observe(sec));
+  });
+</script>
+
+    <!-- =========================================
+         CABEÇALHO
+    ========================================== -->
+    <header class="dash-hero">
+        <div class="dash-container">
+            <a href="index.html#projetos" class="dash-back"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>Voltar para Projetos</a>
+            <span class="section-badge">PORTFÓLIO · POWER BI</span>
+            <h1>Dashboards em Power BI</h1>
+            <p>
+                Painéis desenvolvidos para produção, logística, vendas, finanças, RH e educação,
+                com os principais insights extraídos de cada análise. Clique em
+                “Visualizar dashboard” para abrir a versão interativa.
+            </p>
+            <ul class="dash-stats" aria-label="Resumo">
+                <li><strong>10</strong><span>dashboards</span></li>
+                <li><strong>Power BI</strong><span>DAX · Power Query</span></li>
+                <li><strong>Figma</strong><span>layout e identidade</span></li>
+            </ul>
+        </div>
+    </header>
 
     <!-- =========================================
          DASHBOARDS
     ========================================== -->
-
-    <section class="empresas-container" id="experiencia">
-
-        <h1 class="sr-only">Dashboards em Power BI</h1>
-
-        <div class="experiencia-topicos">
-
-            <!-- CARD -->
-
-            <article class="empresa">
+    <section class="dash-section" id="dashboards">
+        <div class="dash-container">
+            <div class="dash-grid">
+                <article class="empresa">
 
                 <div class="card-imagem">
 
@@ -127,7 +156,7 @@
 
             </article>
 
-            <article class="empresa">
+                <article class="empresa">
 
                 <div class="card-imagem">
 
@@ -170,9 +199,7 @@
 
             </article>
 
-            <!-- CARD -->
-
-            <article class="empresa">
+                <article class="empresa">
 
                 <div class="card-imagem">
 
@@ -211,7 +238,7 @@
                 </div>
             </article>
 
-            <article class="empresa">
+                <article class="empresa">
 
                 <div class="card-imagem">
 
@@ -253,7 +280,7 @@
 
             </article>
 
-            <article class="empresa">
+                <article class="empresa">
 
                 <div class="card-imagem">
 
@@ -296,7 +323,7 @@
 
             </article>
 
-            <article class="empresa">
+                <article class="empresa">
 
                 <div class="card-imagem">
 
@@ -340,7 +367,7 @@
 
             </article>
 
-            <article class="empresa">
+                <article class="empresa">
 
                 <div class="card-imagem">
 
@@ -381,7 +408,7 @@
 
             </article>
 
-            <article class="empresa">
+                <article class="empresa">
 
                 <div class="card-imagem">
 
@@ -423,7 +450,7 @@
 
             </article>
 
-            <article class="empresa">
+                <article class="empresa">
                 <div class="card-imagem">
                     <img src="assets/img/img-dashboards/012-vendas-sazonalidade/receita-sazonal-ds.webp"
                         alt="Dashboard de receita e sazonalidade em Power BI" width="900" height="506" loading="lazy">
@@ -455,7 +482,7 @@
 
             </article>
 
-            <article class="empresa">
+                <article class="empresa">
                 <div class="card-imagem">
                     <img src="assets/img/img-dashboards/bg-rh-yto-nihon.webp"
                         alt="Dashboard de recursos humanos em Power BI" width="900" height="506" loading="lazy">
@@ -486,202 +513,104 @@
                 </div>
 
             </article>
-
+            </div>
         </div>
-
     </section>
-
-    <!-- =========================================
-         CONTATO
-    ========================================== -->
 
     <section id="contato" class="contact-section">
 
-    <div class="contact-container">
+    <div class="contact-overlay"></div>
 
-        <!-- LEFT -->
-
-        <div class="contact-left">
-
-            <span class="contact-badge">
-                DISPONÍVEL PARA PROJETOS
-            </span>
-
-            <h2>
-                Vamos conversar?
-            </h2>
-
-            <p>
-                Entre em contato comigo através das plataformas abaixo.
-                Estou disponível para projetos de dashboards, análise de dados,
-                automações e Business Intelligence.
-            </p>
-
-            <div class="contact-grid">
-
-                <!-- WhatsApp -->
-
-                <a href="https://api.whatsapp.com/send?phone=5561985612400"
-                    target="_blank" rel="noopener"
-                    class="contact-card">
-
-                    <div class="contact-icon">
+    <div class="container">
+        <div class="contact-wrapper">
+            <!-- LEFT -->
+            <div class="contact-content">
+                <span class="contact-badge">
+                    <span class="badge-dot" aria-hidden="true"></span>DISPONÍVEL PARA PROJETOS
+                </span>
+                <h2>
+                    Vamos conversar?
+                </h2>
+                <p>
+                    Disponível para novos projetos de dashboards, Business Intelligence,
+                    automações e sistemas hospitalares. Atuo a partir de Brasília – DF,
+                    no formato presencial, híbrido ou remoto. Escolha o canal que preferir:
+                </p>
+                <div class="contact-cards">
+                    <!-- Whats -->
+                    <a href="https://api.whatsapp.com/send?phone=5561985612400"
+                       target="_blank" rel="noopener"
+                       class="contact-card">
 
                         <i class="fa-brands fa-whatsapp"></i>
 
-                    </div>
+                        <div>
+                            <strong>WhatsApp</strong>
+                            <span>Contato rápido</span>
+                        </div>
 
-                    <div>
+                    </a>
 
-                        <h4>
-                            WhatsApp
-                        </h4>
-
-                        <span>
-                            Contato rápido
-                        </span>
-
-                    </div>
-
-                </a>
-
-                <!-- EMAIL -->
-
-                <a href="mailto:fellipe.scontato@gmail.com"
-                    class="contact-card">
-
-                    <div class="contact-icon">
+                    <!-- Email -->
+                    <a href="mailto:fellipe.scontato@gmail.com"
+                       class="contact-card">
 
                         <i class="fa-solid fa-envelope"></i>
 
-                    </div>
+                        <div>
+                            <strong>E-mail</strong>
+                            <span>fellipe.scontato@gmail.com</span>
+                        </div>
 
-                    <div>
+                    </a>
 
-                        <h4>
-                            E-mail
-                        </h4>
-
-                        <span>
-                            fellipe.scontato@gmail.com
-                        </span>
-
-                    </div>
-
-                </a>
-
-                <!-- LINKEDIN -->
-
-                <a href="https://www.linkedin.com/in/fellipesmelo"
-                    target="_blank" rel="noopener"
-                    class="contact-card">
-
-                    <div class="contact-icon">
+                    <!-- LinkedIn -->
+                    <a href="https://www.linkedin.com/in/fellipesmelo"
+                       target="_blank" rel="noopener"
+                       class="contact-card">
 
                         <i class="fa-brands fa-linkedin"></i>
 
-                    </div>
+                        <div>
+                            <strong>LinkedIn</strong>
+                            <span>Networking profissional</span>
+                        </div>
 
-                    <div>
+                    </a>
 
-                        <h4>
-                            LinkedIn
-                        </h4>
-
-                        <span>
-                            Networking profissional
-                        </span>
-
-                    </div>
-
-                </a>
-
-                <!-- GITHUB -->
-
-                <a href="https://github.com/Fellipe-dotmelo"
-                    target="_blank" rel="noopener"
-                    class="contact-card">
-
-                    <div class="contact-icon">
+                    <!-- GitHub -->
+                    <a href="https://github.com/Fellipe-dotmelo/Fellipe-dotmelo"
+                       target="_blank" rel="noopener"
+                       class="contact-card">
 
                         <i class="fa-brands fa-github"></i>
 
-                    </div>
-
-                    <div>
-
-                        <h4>
-                            GitHub
-                        </h4>
-
-                        <span>
-                            Projetos e códigos
-                        </span>
-
-                    </div>
-
-                </a>
-
+                        <div>
+                            <strong>GitHub</strong>
+                            <span>Projetos e códigos</span>
+                        </div>
+                    </a>
+                </div>
             </div>
-
+            <!-- RIGHT -->
+            <div class="contact-map">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d169254.55532343482!2d-47.924970875738005!3d-15.715218602297746!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935a3d18df9ae275%3A0x738470e469754a24!2zQnJhc8OtbGlhLCBERg!5e0!3m2!1spt-BR!2sbr!4v1713541885597!5m2!1spt-BR!2sbr"
+                    title="Mapa de Brasília, DF"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
         </div>
-
-        <!-- MAP -->
-
-        <div class="contact-map">
-
-            <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d169254.55532343482!2d-47.924970875738005!3d-15.715218602297746!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935a3d18df9ae275%3A0x738470e469754a24!2zQnJhc8OtbGlhLCBERg!5e0!3m2!1spt-BR!2sbr!4v1713541885597!5m2!1spt-BR!2sbr"
-                title="Mapa de Brasília, DF"
-                allowfullscreen=""
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade">
-
-            </iframe>
-
-        </div>
-
     </div>
-
 </section>
 
-    <!-- =========================================
-         FOOTER
-    ========================================== -->
-
     <footer class="page-footer">
-
-        <p>
-            © 2026 • Fellipe Melo • Data Analytics & Business Intelligence
-        </p>
-
+        <div class="container">
+            <p>© 2026 Fellipe Melo • Data Analytics &amp; Business Intelligence</p>
+        </div>
     </footer>
-
-    <!-- =========================================
-         MENU MOBILE
-    ========================================== -->
-
-    <script>
-
-        const toggle = document.getElementById('menuToggle');
-        const nav = document.getElementById('navMenu');
-        const navbar = document.querySelector('.custom-navbar');
-
-        toggle.addEventListener('click', () => {
-            const aberto = nav.classList.toggle('show');
-            toggle.setAttribute('aria-expanded', aberto);
-        });
-
-        nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-            nav.classList.remove('show');
-            toggle.setAttribute('aria-expanded', false);
-        }));
-
-        window.addEventListener('scroll', () => {
-            navbar.classList.toggle('scrolled', window.scrollY > 20);
-        }, { passive: true });
-
-    </script>
 
 </body>
 
