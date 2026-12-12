@@ -244,3 +244,26 @@ section h2 + p,
   margin-right: auto !important;
   align-self: flex-start !important;
 }
+
+/* ---------- Efeito de digitação no título principal ---------- */
+.tw-palavra { white-space: nowrap; }
+.tw-letra { opacity: 0; }
+.tw-letra.tw-visivel { opacity: 1; }
+
+.tw-cursor {
+  display: inline-block;
+  width: .07em;
+  height: .9em;
+  margin-right: -.07em;          /* não empurra o texto */
+  background: var(--brand, #ff7a57);
+  vertical-align: -.06em;
+  border-radius: 2px;
+}
+
+.tw-fim .tw-cursor {
+  animation: tw-piscar 1s steps(1) infinite;
+}
+
+@keyframes tw-piscar {
+  50% { opacity: 0; }
+}
